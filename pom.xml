@@ -11,6 +11,7 @@
     <groupId>com.liyong</groupId>
     <artifactId>amway-work</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
     <name>amway-work</name>
     <description>amway-work</description>
     <url/>
@@ -20,12 +21,10 @@
     <developers>
         <developer/>
     </developers>
-    <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
-    </scm>
+    <modules>
+        <module>amway-calculator</module>
+        <module>amway-luckydraw</module>
+    </modules>
     <properties>
         <java.version>27</java.version>
     </properties>
