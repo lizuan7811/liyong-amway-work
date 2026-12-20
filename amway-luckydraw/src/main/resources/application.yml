@@ -24,3 +24,7 @@ spring:
           max-active: 10
           max-idle: 5
           min-idle: 1
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expires-in-seconds: 3600

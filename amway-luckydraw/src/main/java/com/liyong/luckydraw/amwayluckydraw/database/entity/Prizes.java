@@ -1,9 +1,7 @@
 package com.liyong.luckydraw.amwayluckydraw.database.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
@@ -13,10 +11,12 @@ import java.time.LocalDateTime;
  * @date: 2026/12/19
  * @time: 下午 08:06
  **/
-@Entity(name = "prizes")
+@Entity
+@Table(name = "prizes")
 @AllArgsConstructor
 @NoArgsConstructor
-@Data
+@Getter
+@Setter
 public class Prizes {
 
     @Id

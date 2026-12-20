@@ -11,7 +11,6 @@ import jakarta.validation.constraints.Min;
 import java.io.Serializable;
 
 /**
- * @description: TODO
  * @author: Lizuan
  * @date: 2026/12/19
  * @time: 下午 09:52
