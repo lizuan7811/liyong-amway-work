@@ -1,6 +1,9 @@
 package com.liyong.luckydraw.amwayluckydraw.controller;
 
-import com.liyong.luckydraw.amwayluckydraw.controller.form.*;
+import com.liyong.luckydraw.amwayluckydraw.controller.form.BatchDrawRequest;
+import com.liyong.luckydraw.amwayluckydraw.controller.form.DrawRequest;
+import com.liyong.luckydraw.amwayluckydraw.controller.form.DrawResultResponse;
+import com.liyong.luckydraw.amwayluckydraw.controller.form.QueryEventAndPrizeResponse;
 import com.liyong.luckydraw.amwayluckydraw.model.JwtPrincipal;
 import com.liyong.luckydraw.amwayluckydraw.model.LuckyDrawDto;
 import com.liyong.luckydraw.amwayluckydraw.service.DrawApiService;
@@ -13,7 +16,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Min;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.validation.annotation.Validated;
@@ -32,10 +35,14 @@ import java.util.List;
 @RequestMapping("/api")
 @RestController
 @Validated
-@RequiredArgsConstructor
 public class ApiController {
 
     private final DrawApiService drawApiService;
+
+    @Autowired
+    public ApiController(DrawApiService drawApiService) {
+        this.drawApiService = drawApiService;
+    }
 
     @Operation(
             summary = "單抽",

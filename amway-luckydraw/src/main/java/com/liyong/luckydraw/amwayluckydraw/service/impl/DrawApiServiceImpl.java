@@ -14,6 +14,7 @@ import com.liyong.luckydraw.amwayluckydraw.database.repo.UserEventQuotasRepo;
 import com.liyong.luckydraw.amwayluckydraw.model.LuckyDrawDto;
 import com.liyong.luckydraw.amwayluckydraw.service.DrawApiService;
 import jakarta.persistence.EntityNotFoundException;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,6 +49,7 @@ public class DrawApiServiceImpl implements DrawApiService {
      * @param drawRecordsRepo     抽獎紀錄資料存取介面
      * @param userEventQuotasRepo 使用者活動額度資料存取介面
      */
+    @Autowired
     public DrawApiServiceImpl(EventPrizesRepo eventPrizesRepo,
                               DrawRecordsRepo drawRecordsRepo,
                               UserEventQuotasRepo userEventQuotasRepo, EventsRepo eventsRepo) {

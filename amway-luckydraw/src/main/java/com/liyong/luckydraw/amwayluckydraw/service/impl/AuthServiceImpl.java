@@ -5,6 +5,7 @@ import com.liyong.luckydraw.amwayluckydraw.database.entity.Users;
 import com.liyong.luckydraw.amwayluckydraw.database.repo.UsersRepo;
 import com.liyong.luckydraw.amwayluckydraw.service.AuthService;
 import com.liyong.luckydraw.amwayluckydraw.service.JwtService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -39,6 +40,7 @@ public class AuthServiceImpl implements AuthService {
      * @param jwtService            JWT 簽發與解析服務
      * @param expiresInSeconds1     Token 有效秒數（預設 3600 秒）
      */
+    @Autowired
     public AuthServiceImpl(AuthenticationManager authenticationManager, UsersRepo usersRepo, JwtService jwtService,
                            @Value("${app.jwt.expires-in-seconds:3600}") long expiresInSeconds1) {
         this.authenticationManager = authenticationManager;

@@ -8,6 +8,7 @@ import com.liyong.luckydraw.amwayluckydraw.database.repo.PrizesRepo;
 import com.liyong.luckydraw.amwayluckydraw.model.UpdateEveAndPri;
 import com.liyong.luckydraw.amwayluckydraw.service.DrawManagerService;
 import jakarta.persistence.EntityNotFoundException;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,6 +30,7 @@ public class DrawManagerServiceImpl implements DrawManagerService {
     private final EventPrizesRepo eventPrizesRepo;
     private final PrizesRepo prizesRepo;
 
+    @Autowired
     public DrawManagerServiceImpl(EventPrizesRepo eventPrizesRepo, PrizesRepo prizesRepo) {
         this.eventPrizesRepo = eventPrizesRepo;
         this.prizesRepo = prizesRepo;
