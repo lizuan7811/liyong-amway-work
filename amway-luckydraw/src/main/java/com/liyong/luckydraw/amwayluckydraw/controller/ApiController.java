@@ -82,13 +82,13 @@ public class ApiController {
             @ApiResponse(responseCode = "409", description = "額度不足或冪等衝突", content = @Content)
     })
     @PostMapping(value = "/events/{eventId}/draw/batch")
-    public ResponseEntity<List<DrawResultResponse>> batchDraw(
+    public ResponseEntity<DrawResultResponse> batchDraw(
             @Parameter(description = "活動 ID（須 >= 1）", example = "1")
             @PathVariable("eventId") @Min(value = 1, message = "eventId 必須大於 0") Long eventId,
             @Parameter(hidden = true)
             @AuthenticationPrincipal JwtPrincipal principal,
             @Validated @RequestBody BatchDrawRequest request) {
-        List<DrawResultResponse> results = drawApiService.luckyDrawBatch(LuckyDrawDto.builder()
+        DrawResultResponse results = drawApiService.luckyDrawBatch(LuckyDrawDto.builder()
                 .userId(principal.userId())
                 .eventId(eventId)
                 .idempotencyKey(request.getIdempotencyKey())

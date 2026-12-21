@@ -24,6 +24,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.IntSupplier;
 import java.util.stream.Collectors;
 
 /**
@@ -37,10 +38,11 @@ import java.util.stream.Collectors;
 public class DrawApiServiceImpl implements DrawApiService {
 
     private final EventPrizesRepo eventPrizesRepo;
-    private static final SecureRandom secureRandom = new SecureRandom();
+
     private final DrawRecordsRepo drawRecordsRepo;
     private final UserEventQuotasRepo userEventQuotasRepo;
     private final EventsRepo eventsRepo;
+    private final IntSupplier randomSupplier;
 
     /**
      * 建立抽獎服務實作並注入活動獎品、抽獎紀錄與使用者額度 Repository。
@@ -52,11 +54,12 @@ public class DrawApiServiceImpl implements DrawApiService {
     @Autowired
     public DrawApiServiceImpl(EventPrizesRepo eventPrizesRepo,
                               DrawRecordsRepo drawRecordsRepo,
-                              UserEventQuotasRepo userEventQuotasRepo, EventsRepo eventsRepo) {
+                              UserEventQuotasRepo userEventQuotasRepo, EventsRepo eventsRepo, IntSupplier randomSupplier) {
         this.eventPrizesRepo = eventPrizesRepo;
         this.drawRecordsRepo = drawRecordsRepo;
         this.userEventQuotasRepo = userEventQuotasRepo;
         this.eventsRepo = eventsRepo;
+        this.randomSupplier = randomSupplier;
     }
 
     /**
@@ -83,7 +86,7 @@ public class DrawApiServiceImpl implements DrawApiService {
      */
     @Override
     @Transactional
-    public List<DrawResultResponse> luckyDrawBatch(LuckyDrawDto luckyDrawDto) {
+    public DrawResultResponse luckyDrawBatch(LuckyDrawDto luckyDrawDto) {
         Objects.requireNonNull(luckyDrawDto, "luckyDrawDto must not be null");
         Long userId = Objects.requireNonNull(luckyDrawDto.getUserId(), "userId must not be null");
         Long eventId = Objects.requireNonNull(luckyDrawDto.getEventId(), "eventId must not be null");
@@ -91,7 +94,7 @@ public class DrawApiServiceImpl implements DrawApiService {
         Integer count = Objects.requireNonNull(luckyDrawDto.getCount(), "count must not be null");
 
         DrawResultResponse batchResult = execDraw(userId, eventId, idempotencyKey, true, count);
-        return batchResult == null ? List.of() : List.of(batchResult);
+        return batchResult;
     }
 
     /**
@@ -303,7 +306,7 @@ public class DrawApiServiceImpl implements DrawApiService {
      * @return 中獎獎品 ID；銘謝惠顧時回傳 {@code null}
      */
     private Long rollPrize(List<EventPrizes> orderedPrizes) {
-        int randNum = secureRandom.nextInt(10_000); // 0 ~ 9999
+        int randNum = randomSupplier.getAsInt(); // 0 ~ 9999
         int cumulative = 0;
 
         for (EventPrizes prize : orderedPrizes) {

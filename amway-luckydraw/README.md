@@ -5,18 +5,18 @@
 
 ## 技術
 
-- Java [確認版本，例如 21]、Spring Boot、Spring Security + JWT
+- Java 27、Spring Boot、Spring Security + JWT
 - PostgreSQL（一致性來源）
-- 部署：Kubernetes（RKE2），應用 stateless，可水平擴展
+- 本地測試環境：Kubernetes（RKE2），應用 stateless，可水平擴展
 - API 文件：OpenAPI / Swagger UI
 
 > Redis 目前未納入實作，一致性完全由 PostgreSQL 交易保證，因此不在此宣稱使用 Redis。
 
 ## 本機快速啟動
 
-前置：JDK [確認版本]、PostgreSQL、Maven（或使用專案的 mvnw）。
+前置：JDK 27、PostgreSQL、Maven（或使用專案的 mvnw）。
 
-1. 建立資料庫，依序執行 `db/schema.sql`、`db/seed.sql`。[確認實際路徑與檔名]
+1. 建立資料庫，依序執行 [Schema.sql](ddl/Schema.sql)、[Insert.sql](ddl/Insert.sql)。
 2. 複製環境變數範例並填入自己的值：
 
    ```bash
@@ -29,9 +29,9 @@
 3. 啟動：
 
    ```bash
-   ./mvnw spring-boot:run
+   ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
    ```
-4. 開啟 `http://localhost:8080/swagger-ui.html` [確認 port 與路徑]
+4. 開啟 `http://localhost:9099/swagger-ui.html` 
 
 測試帳號（僅供本機驗證）：`user / user123`（USER）、`admin / admin123`（ADMIN）。
 
@@ -46,7 +46,7 @@
 
 範例：
 ```bash
-curl -X POST http://localhost:8080/api/events/1/draw \
+curl -X POST http://localhost:9099/api/events/1/draw \
   -H "Authorization: Bearer <JWT>" \
   -H "Content-Type: application/json" \
   -d '{"idempotencyKey":"demo-001"}'
@@ -72,6 +72,4 @@ curl -X POST http://localhost:8080/api/events/1/draw \
 ```bash
 ./mvnw test
 ```
-
-涵蓋：機率區間落點與邊界、獎品抽完落入銘謝惠顧、次數上限、冪等重送、
-並發抽取最後一份獎品時恰好一人中獎。
+涵蓋：機率區間落點與邊界、獎品抽完落入銘謝惠顧、次數上限、冪等重送。

@@ -29,7 +29,7 @@ public interface DrawApiService {
      * @param luckyDrawDto 抽獎請求參數（須包含 userId、eventId、idempotencyKey 與 count）
      * @return 批次抽獎結果清單
      */
-    List<DrawResultResponse> luckyDrawBatch(LuckyDrawDto luckyDrawDto);
+    DrawResultResponse luckyDrawBatch(LuckyDrawDto luckyDrawDto);
 
     /**
      * 查詢指定活動的獎品名稱、剩餘庫存與機率（bp）。
